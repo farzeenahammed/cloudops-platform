@@ -1,0 +1,6 @@
+services:
+  cloudops-app:
+    build: .
+    container_name: cloudops-app
+    ports:
+      - "5000:5000"
