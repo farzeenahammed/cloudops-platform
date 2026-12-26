@@ -28,6 +28,6 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Check application imports
+      - name: Run application tests
         run: |
-          python -c "from app.app import app; print('Application loaded successfully')"
+          python -m unittest discover -s tests -v
