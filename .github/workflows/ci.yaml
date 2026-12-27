@@ -31,3 +31,7 @@ jobs:
       - name: Run application tests
         run: |
           python -m unittest discover -s tests -v
+ 
+      - name: Build Docker image
+        run: |
+          docker build -t cloudops-platform:ci .
