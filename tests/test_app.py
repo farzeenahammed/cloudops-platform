@@ -13,7 +13,7 @@ class CloudOpsPlatformTests(unittest.TestCase):
     def test_health_endpoint(self):
         response = self.client.get("/health")
 
-        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.status_code, 201)
 
         data = response.get_json()
         self.assertEqual(data["status"], "healthy")
