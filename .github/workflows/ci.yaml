@@ -57,3 +57,35 @@ jobs:
           echo "Container health check failed!"
           docker logs cloudops-ci-test
           exit 1
+
+      - name: Test Docker Compose integration
+        run: |
+          set -o pipefail
+          trap 'docker compose down --remove-orphans' EXIT
+
+          docker compose config --quiet
+          docker compose up -d --build
+
+          healthy=false
+
+          for i in {1..30}; do
+            if curl --fail --silent http://localhost/health; then
+              healthy=true
+              break
+            fi
+
+            echo "Waiting for Compose application..."
+            sleep 2
+          done
+
+          if [ "$healthy" != "true" ]; then
+            echo "Compose health check failed!"
+            docker compose logs
+            exit 1
+          fi
+
+          echo "Compose health check passed!"
+
+          curl --fail --silent http://localhost/system | python -m json.tool
+
+          echo "Compose integration test passed!"
