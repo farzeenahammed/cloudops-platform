@@ -35,3 +35,25 @@ jobs:
       - name: Build Docker image
         run: |
           docker build -t cloudops-platform:ci .
+      - name: Test Docker container
+        run: |
+          trap 'docker rm -f cloudops-ci-test 2>/dev/null || true' EXIT
+
+          docker run -d \
+            --name cloudops-ci-test \
+            -p 5001:5000 \
+            cloudops-platform:ci
+
+          for i in {1..30}; do
+            if curl --fail --silent http://localhost:5001/health; then
+              echo "Container health check passed!"
+              exit 0
+            fi
+
+            echo "Waiting for container to start..."
+            sleep 2
+          done
+
+          echo "Container health check failed!"
+          docker logs cloudops-ci-test
+          exit 1
