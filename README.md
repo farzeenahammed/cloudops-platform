@@ -226,10 +226,14 @@ The project uses GitHub Actions to automate validation whenever changes are push
 3. Install application dependencies.
 4. Run automated Flask API tests.
 5. Build the Docker image.
-6. Start a Docker container and test the `/health` endpoint.
-7. Clean up the temporary test container.
+6. Start and test a standalone Docker container.
+7. Validate Docker Compose configuration.
+8. Start Flask and Nginx using Docker Compose.
+9. Test `/health` and `/system` through Nginx.
+10. Clean up temporary containers and networks.
 
-The pipeline verifies both application tests and Docker container runtime behaviour.
+The pipeline validates application correctness, Docker image construction,
+container runtime behaviour, and multi-container integration.
 
 Workflow configuration:
 
@@ -249,7 +253,7 @@ Workflow configuration:
 - [x] GitHub Actions CI workflow
 - [x] Docker image build in CI
 - [x] Docker container runtime test in CI
-- [ ] Docker Compose integration testing in CI
+- [X] Docker Compose integration testing in CI
 - [ ] Terraform fundamentals and implementation
 - [ ] AWS Solutions Architect practical architecture
 - [ ] AWS infrastructure design and cost analysis
