@@ -50,8 +50,8 @@ The project is developed incrementally, with practical implementation, testing, 
 | Reverse Proxy | Nginx |
 | Automated Testing | Python unittest |
 | CI | GitHub Actions |
-| Infrastructure as Code | Terraform – planned |
-| Cloud Platform | AWS – planned |
+| Infrastructure as Code | Terraform 1.17.3 – fundamentals completed |
+| Cloud Platform | AWS – upcoming |
 | Orchestration | Kubernetes – planned |
 | Monitoring | Prometheus and Grafana – planned |
 
@@ -253,8 +253,11 @@ Workflow configuration:
 - [x] GitHub Actions CI workflow
 - [x] Docker image build in CI
 - [x] Docker container runtime test in CI
-- [X] Docker Compose integration testing in CI
-- [ ] Terraform fundamentals and implementation
+- [x] Docker Compose integration testing in CI
+- [x] Terraform installation and fundamentals
+- [x] Terraform resource lifecycle management
+- [x] Terraform variables, validation and outputs
+- [x] Terraform state inspection and management
 - [ ] AWS Solutions Architect practical architecture
 - [ ] AWS infrastructure design and cost analysis
 - [ ] Kubernetes fundamentals and deployment

@@ -6,6 +6,46 @@ The changelog is maintained alongside the source code to provide a traceable eng
 
 ---
 
+## 2026-12-30 – Terraform Fundamentals (Lessons 1–3)
+
+### Implemented
+
+- Installed Terraform 1.17.3 on Ubuntu 24.04.
+- Created a dedicated Terraform learning workspace.
+- Practised Infrastructure as Code using the built-in `terraform_data` resource.
+- Implemented resource creation, in-place updates and replacement.
+- Practised Terraform initialization, formatting and validation.
+- Created input variables using `variables.tf`.
+- Configured variable values using defaults, environment variables and `terraform.tfvars`.
+- Implemented variable validation to restrict supported environment names.
+- Created output values using `outputs.tf`.
+- Inspected Terraform state using Terraform CLI commands.
+- Practised resource destruction and state verification.
+
+### Validation
+
+- Successfully initialized and validated Terraform configurations.
+- Created and updated Terraform resources.
+- Verified resource replacement using `triggers_replace`.
+- Tested variable overrides and precedence.
+- Confirmed invalid environment values were rejected by validation.
+- Successfully destroyed practice resources and verified the state was empty.
+
+### Learning Outcomes
+
+- Infrastructure as Code fundamentals.
+- Terraform Core and resource lifecycle.
+- Terraform providers and built-in functionality.
+- Input variables and variable validation.
+- Terraform outputs.
+- Variable precedence.
+- Terraform state files and state inspection.
+- Terraform plan, apply and destroy workflows.
+
+**Note:** These exercises used Terraform's built-in `terraform_data` resource. AWS infrastructure provisioning has not yet been performed.
+
+
+
 ## 2026-12-28 – GitHub Actions CI and Docker Runtime Testing
 
 ### Implemented
@@ -150,14 +190,12 @@ The changelog is maintained alongside the source code to provide a traceable eng
 
 ## Upcoming Milestones
 
-- Docker Compose integration testing in GitHub Actions.
-- Improve project architecture documentation.
-- Terraform fundamentals and local validation.
+- Terraform AWS provider configuration and authentication.
 - AWS Solutions Architect architecture exercises.
-- AWS cost estimation and infrastructure design.
-- Kubernetes fundamentals.
+- AWS infrastructure provisioning and cost estimation.
+- Kubernetes fundamentals and deployment.
 - Prometheus and Grafana monitoring.
-
+- Cloud deployment.
 ---
 
 **Project:** CloudOps Platform
